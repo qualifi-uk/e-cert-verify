@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>e-Certificates Verification – Qualifi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff;line-height:1.6}
+a{text-decoration:none}
+.topbar{background:#f9a800;color:#222;text-align:center;padding:8px 12px 6px}
+.top-links{display:flex;justify-content:center;align-items:center;font-size:15px}
+.top-links a{color:#222;padding:0 22px;line-height:1.1}
+.top-links a+a{border-left:1px solid rgba(0,0,0,.55)}
+.social{display:flex;justify-content:center;gap:34px;margin-top:14px}
+.social a{color:#222;font-weight:700;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;width:26px;height:26px}
+.social .ig{border:2px solid #222;border-radius:7px;font-size:13px}
+.social .in{font-size:15px}
+header{background:#232323;color:#fff}
+.header-inner{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:16px}
+.logo svg{width:44px;height:44px;flex:0 0 auto}
+.wordmark{font-size:32px;font-weight:300;letter-spacing:3px;line-height:1;position:relative;color:#fff}
+.wordmark:after{content:"";position:absolute;left:2px;bottom:-7px;width:74px;height:12px;border-bottom:4px solid #f9a800;border-radius:50%;transform:rotate(-4deg)}
+.burger{width:66px;height:66px;border:2px solid #ddd;border-radius:7px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.burger span{display:block;width:34px;height:4px;background:#fff;border-radius:2px;transition:.2s}
+.burger.open span:nth-child(1){transform:translateY(11px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-11px) rotate(-45deg)}
+.menu{display:none;background:#232323;padding:0 28px 34px}
+.menu.open{display:block}
+.menu nav{max-width:1180px;margin:auto;background:#333}
+.menu a{display:block;color:#fff;text-align:center;text-transform:uppercase;font-size:17px;letter-spacing:.6px;padding:24px 16px}
+.menu a:hover{background:#3d454d}
+.menu a.active{background:#3d454d}
+main{max-width:1000px;margin:auto;padding:72px 28px 60px}
+.intro{font-size:21px;line-height:1.75;color:#222;max-width:900px;margin:0 0 54px}
+.panel{width:390px;max-width:100%;background:#f4f7f5;border:1px solid #dfe5e1;padding:30px 28px 34px;margin:0 0 48px}
+.panel h2{font-size:30px;line-height:1.25;font-weight:600;text-align:center;margin:0;color:#222}
+.panel .sub{text-align:center;color:#666;font-size:16px;margin:12px 0 24px}
+label{display:block;font-size:15px;margin:16px 0 7px;color:#333}
+input{width:100%;padding:12px;font-size:15px;border:1px solid #c9d1cc;background:#fff;border-radius:4px;color:#222}
+input::placeholder{color:#8a8a8a}
+input:focus{outline:2px solid #1e8a5a;border-color:#1e8a5a}
+.check{display:block;margin:24px auto 0;background:#1e8a5a;color:#fff;border:0;padding:12px 26px;font-size:16px;cursor:pointer;border-radius:4px}
+.check:hover{background:#17734a}
+.result{display:none;margin-top:22px;padding:16px;font-size:14px}
+.result.ok{display:block;background:#eaf7ee;border:1px solid #1e8a5a}
+.result.bad{display:block;background:#fdf0f0;border:1px solid #c0392b}
+.result h3{margin:0 0 12px;font-size:15px}
+.row{margin:9px 0}.row b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#666}
+section{max-width:820px;margin-top:36px}section h2{font-size:20px;margin:0 0 10px;color:#222}
+section p,section li{color:#333}ul{padding-left:20px}
+.cert-sample{width:270px;max-width:80vw;aspect-ratio:270/380;border:1.5px solid #333;background:#fff;margin:44px 0 8px;padding:16px 18px;position:relative;font-size:8px;color:#444;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.cert-sample .cs-logo{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:5px;font-size:15px;letter-spacing:1px;color:#222;font-weight:300}
+.cert-sample .cs-logo svg{width:20px;height:20px}
+.cert-sample .cs-title{margin-top:64px;text-align:center;color:#1b9bd8;font-weight:700;font-size:12px;letter-spacing:.5px}
+.cert-sample .cs-sub{text-align:center;margin-top:14px;font-size:8px}
+.cert-sample .cs-line{border-bottom:1px dotted #999;margin:16px 30px 0}
+.cert-sample .cs-award{text-align:center;margin-top:12px;font-weight:700;font-size:8.5px;color:#222}
+.cert-sample .cs-meta{margin-top:26px;line-height:2}
+.cert-sample .cs-foot{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between}
+.cert-sample .cs-q{font-size:26px;color:#c8a415;font-family:Georgia,serif}
+.cert-sample .cs-ofqual{font-weight:700;color:#333;text-align:center}
+.cert-sample .cs-ofqual small{display:block;font-weight:400;letter-spacing:2px;font-size:6px}
+.cert-sample .cs-sign{font-family:cursive;font-size:13px;color:#555;transform:rotate(-4deg)}
+.cert-sample .cs-qr{width:44px;height:44px}
+footer{background:#232323;color:#ccc}
+.footer-inner{max-width:1000px;margin:auto;padding:40px 28px 30px}
+footer h2{color:#fff;font-size:15px;letter-spacing:1.2px;margin:0 0 18px}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:640px}
+footer a{display:block;color:#ccc;padding:5px 0;font-size:14px}footer a:hover{color:#f9a800}
+.copy{border-top:1px solid #444;margin-top:28px;padding-top:16px;font-size:12px;color:#999}
+@media(max-width:640px){
+ .top-links{font-size:15px}.top-links a{padding:0 18px}
+ .header-inner{padding:10px 16px}.logo svg{width:40px;height:40px}.wordmark{font-size:28px;letter-spacing:2px}
+ .burger{width:40px;height:40px}
+ main{padding:64px 34px 54px}.intro{font-size:20px}
+ .panel{width:100%}
+ .footer-cols{grid-template-columns:1fr}
+}
+</style></head><body>
+<div class="topbar">
+  <div class="top-links"><a href="https://qualifi.net/news/">News</a><a href="https://qualifi.net/about/">About Us</a><a href="https://qualifi.net/contact/">Contact</a></div>
+  <div class="social" aria-label="Social links">
+    <a href="https://www.facebook.com/share/1ASEw1Dsub/" aria-label="Facebook">f</a>
+    <a href="https://www.linkedin.com/school/qualifi-ltd/" class="in" aria-label="LinkedIn">in</a>
+    <a href="https://www.instagram.com/qualifiltd" class="ig" aria-label="Instagram">◎</a>
+    <a href="https://x.com/qualifiltd" aria-label="X">X</a>
+  </div>
+</div>
+<header><div class="header-inner">
+  <div class="logo" aria-label="Qualifi">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Qualifi logo mark">
+      <g fill="none" stroke-linecap="round">
+        <path d="M82 30 A38 38 0 1 0 86 58" stroke="#f26522" stroke-width="7"/>
+        <path d="M76 22 A42 42 0 0 1 90 48" stroke="#ffc20e" stroke-width="6"/>
+        <path d="M18 72 A38 38 0 0 0 62 88" stroke="#00a651" stroke-width="7"/>
+        <path d="M14 58 A40 40 0 0 1 34 20" stroke="#00aeef" stroke-width="6"/>
+        <path d="M28 82 A34 34 0 0 1 18 42" stroke="#8dc63f" stroke-width="5"/>
+        <path d="M84 66 A36 36 0 0 1 48 90" stroke="#f7941e" stroke-width="5"/>
+        <path d="M24 30 Q50 52 78 34" stroke="#ec008c" stroke-width="4" opacity=".85"/>
+        <path d="M20 46 Q50 66 82 50" stroke="#fff200" stroke-width="3" opacity=".8"/>
+      </g>
+    </svg>
+    <div class="wordmark">QUALIFI</div>
+  </div>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div>
+<div class="menu" id="menu"><nav aria-label="Main menu">
+<a href="https://qualifi.net/learners/">Learners</a>
+<a class="active" href="./">Certificate Verification</a>
+<a href="https://qualifi.net/employers/">Employers</a>
+<a href="https://qualifi.net/centres/">Centres</a>
+<a href="https://qualifi.net/qualifications/">Qualifications</a>
+<a href="https://qualifi.net/university-progression/">University Progression</a>
+<a href="https://qualifi.net/faq/">FAQ</a>
+<a href="https://qualifi.net/international/">International</a>
+<a href="https://qualifi.net/contact/">Contact</a>
+</nav></div>
+</header>
+<main>
+<p class="intro">To verify your e-certificate please scan the QR code at the bottom of the document you wish to verify. You can use your smart phone camera to scan. e-Certificates are fully secure and can also be verified by visiting Qualifi&rsquo;s e-Certificate verification portal and manually entering the learner&rsquo;s Certificate Reference Number and Learner reference.</p>
+<div class="panel">
+<h2>Qualifi e-Certificate Authentication</h2>
+<p class="sub">Enter details &amp; click Check Certificate</p>
+<form id="f">
+<label for="learner">Learner Reference</label>
+<input id="learner" placeholder="Learner Reference" required>
+<label for="cert">Certificate Reference</label>
+<input id="cert" placeholder="Certificate Reference" required>
+<button class="check" type="submit">Check Certificate</button>
+</form>
+<div id="r" class="result" aria-live="polite"></div>
+</div>
+<section>
+<h2>What are e-Certificates</h2>
+<p>e-Certificates are computer system generated electronic evidence of academic awards and records allow us to provide learners and centres with instant access to full certificates and transcripts. Learners receive their certificates and transcripts electronically and securely in a PDF format.</p>
+<div class="cert-sample" role="img" aria-label="Sample Qualifi certificate of achievement">
+  <div class="cs-logo"><svg viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><path d="M82 30 A38 38 0 1 0 86 58" stroke="#f26522" stroke-width="8"/><path d="M18 72 A38 38 0 0 0 62 88" stroke="#00a651" stroke-width="8"/><path d="M14 58 A40 40 0 0 1 34 20" stroke="#00aeef" stroke-width="7"/><path d="M76 22 A42 42 0 0 1 90 48" stroke="#ffc20e" stroke-width="7"/></g></svg>QUALIFI</div>
+  <div class="cs-title">CERTIFICATE OF ACHIEVEMENT</div>
+  <div class="cs-sub">This is to certify that</div>
+  <div class="cs-line"></div>
+  <div class="cs-sub">Has been awarded the</div>
+  <div class="cs-award">Qualifi Level 7 Diploma in Strategic Management and Leadership</div>
+  <div class="cs-meta">Having successfully achieved the credits as detailed in the Credit Certificate<br>Date Awarded: 20/05/2024<br>Qualification Number: 603/5755/8<br>Approved Centre: 402 67847<br>Learner Reference: • • • • •<br>Certificate Reference: • • • • •</div>
+  <div class="cs-foot">
+    <div class="cs-q">Q</div>
+    <div class="cs-ofqual">ofqual<small>REGULATED</small></div>
+    <div class="cs-sign">Qualifi</div>
+    <svg class="cs-qr" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" fill="#fff"/><g fill="#111"><rect x="2" y="2" width="12" height="12"/><rect x="30" y="2" width="12" height="12"/><rect x="2" y="30" width="12" height="12"/><rect x="5" y="5" width="6" height="6" fill="#fff"/><rect x="33" y="5" width="6" height="6" fill="#fff"/><rect x="5" y="33" width="6" height="6" fill="#fff"/><rect x="18" y="3" width="3" height="3"/><rect x="24" y="6" width="3" height="3"/><rect x="18" y="11" width="3" height="3"/><rect x="3" y="18" width="3" height="3"/><rect x="10" y="21" width="3" height="3"/><rect x="17" y="17" width="4" height="4"/><rect x="24" y="20" width="3" height="3"/><rect x="31" y="17" width="3" height="3"/><rect x="38" y="21" width="3" height="3"/><rect x="20" y="27" width="3" height="3"/><rect x="27" y="30" width="4" height="4"/><rect x="35" y="27" width="3" height="3"/><rect x="18" y="36" width="3" height="3"/><rect x="25" y="39" width="3" height="3"/><rect x="33" y="36" width="3" height="3"/><rect x="39" y="39" width="3" height="3"/></g></svg>
+  </div>
+</div>
+</section>
+<section>
+<h2>Key Benefits of e- Certificates</h2>
+<ul>
+<li>Time-saving through automated online services</li>
+<li>Improved service for learners and employers with instant response for verification requests</li>
+<li>Automated publishing of Certificates, Diplomas, Transcripts, Enhanced Transcripts, etc. as documents are printed</li>
+<li>Improved data security</li>
+</ul>
+<p>For more information, please contact us.</p>
+</section>
+</main>
+<footer><div class="footer-inner">
+<h2>IMPORTANT LINKS</h2>
+<div class="footer-cols">
+<div><a href="#">Learners</a><a href="#">Employers</a><a href="#">Centres</a><a href="#">Qualifications</a><a href="#">University Progression</a><a href="#">About Qualifi</a><a href="#">UK Recognition</a></div>
+<div><a href="#">Key Members</a><a href="#">Become an approved centre</a><a href="#">Notices</a><a href="#">Policies and Procedures</a><a href="#">Privacy &amp; GDPR Policy</a><a href="#">Terms and Conditions</a><a href="#">About Cookies</a><a href="#">Website Disclaimer</a></div>
+</div>
+<div class="copy">Copyright Qualifi Ltd</div>
+</div></footer>
+<script>
+var RECORDS=[
+      {
+            "n": 1,
+            "name": "HEMN AHMADI SHUKRAT",
+            "date": "17-08-2026",
+            "certRef": "L3-001",
+            "learnerRef": "HEMN AHMADI SHUKRAT",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 2,
+            "name": "KARIM ALI ZADA",
+            "date": "17-08-2026",
+            "certRef": "L3-002",
+            "learnerRef": "KARIM ALI ZADA",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 3,
+            "name": "JEYA BAHJAT M.AMEEN MOHAMMEDAMEEN",
+            "date": "17-08-2026",
+            "certRef": "L3-003",
+            "learnerRef": "JEYA BAHJAT M.AMEEN MOHAMMEDAMEEN",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 4,
+            "name": "MOHAMAD IBRAHIM POOR",
+            "date": "17-08-2026",
+            "certRef": "L3-004",
+            "learnerRef": "MOHAMAD IBRAHIM POOR",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 5,
+            "name": "NAZ MUHAMMED KHALID",
+            "date": "17-08-2026",
+            "certRef": "L3-005",
+            "learnerRef": "NAZ MUHAMMED KHALID",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 6,
+            "name": "MOHAMMED KHEDIRI",
+            "date": "17-08-2026",
+            "certRef": "L3-006",
+            "learnerRef": "MOHAMMED KHEDIRI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 7,
+            "name": "ROZHGAR NAJAT QADIR",
+            "date": "17-08-2026",
+            "certRef": "L3-007",
+            "learnerRef": "ROZHGAR NAJAT QADIR",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 8,
+            "name": "RWKHOSH HASAN SABRI",
+            "date": "17-08-2026",
+            "certRef": "L3-008",
+            "learnerRef": "RWKHOSH HASAN SABRI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 9,
+            "name": "JOANNA KLAWIKOWSKA",
+            "date": "17-08-2026",
+            "certRef": "L3-009",
+            "learnerRef": "JOANNA KLAWIKOWSKA",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 10,
+            "name": "FAISAL HUSSEIN SABRI",
+            "date": "17-08-2026",
+            "certRef": "L3-010",
+            "learnerRef": "FAISAL HUSSEIN SABRI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 11,
+            "name": "SHORSH AMINI XZRI",
+            "date": "17-08-2026",
+            "certRef": "L3-011",
+            "learnerRef": "SHORSH AMINI XZRI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 12,
+            "name": "SAYRAN KHOURSHID",
+            "date": "17-08-2026",
+            "certRef": "L3-012",
+            "learnerRef": "SAYRAN KHOURSHID",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 13,
+            "name": "SARKAWAT HAMED KHADER",
+            "date": "17-08-2026",
+            "certRef": "L3-013",
+            "learnerRef": "SARKAWAT HAMED KHADER",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 14,
+            "name": "SANA AZAD AHMED",
+            "date": "17-08-2026",
+            "certRef": "L3-014",
+            "learnerRef": "SANA AZAD AHMED",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 15,
+            "name": "KAMAL MOHAMMADI",
+            "date": "17-08-2026",
+            "certRef": "L3-015",
+            "learnerRef": "KAMAL MOHAMMADI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 16,
+            "name": "MOHAMMED KHIDER RASOULI SHAHRAM",
+            "date": "17-08-2026",
+            "certRef": "L3-016",
+            "learnerRef": "MOHAMMED KHIDER RASOULI SHAHRAM",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 17,
+            "name": "KAYWAN MOHAMMADI",
+            "date": "17-08-2026",
+            "certRef": "L3-017",
+            "learnerRef": "KAYWAN MOHAMMADI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 18,
+            "name": "HAWDA KAWA HAMEED",
+            "date": "17-08-2026",
+            "certRef": "L3-018",
+            "learnerRef": "HAWDA KAWA HAMEED",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 19,
+            "name": "LAMIEH HAMA AMIN",
+            "date": "17-08-2026",
+            "certRef": "L3-019",
+            "learnerRef": "LAMIEH HAMA AMIN",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 20,
+            "name": "HASSAN ABDULLAH ZANGANA",
+            "date": "17-08-2026",
+            "certRef": "L3-020",
+            "learnerRef": "HASSAN ABDULLAH ZANGANA",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 21,
+            "name": "SWAIBA AHMED RASHIDI",
+            "date": "17-08-2026",
+            "certRef": "L3-021",
+            "learnerRef": "SWAIBA AHMED RASHIDI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 22,
+            "name": "NIGA OMAR ALI",
+            "date": "17-08-2026",
+            "certRef": "L3-022",
+            "learnerRef": "NIGA OMAR ALI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 23,
+            "name": "BAHMAN ALI KAREMI",
+            "date": "17-08-2026",
+            "certRef": "L3-023",
+            "learnerRef": "BAHMAN ALI KAREMI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 24,
+            "name": "TANYA KHALID AHMED",
+            "date": "17-08-2026",
+            "certRef": "L3-024",
+            "learnerRef": "TANYA KHALID AHMED",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 25,
+            "name": "WATAN AHMED MOHAMMED",
+            "date": "17-08-2026",
+            "certRef": "L3-025",
+            "learnerRef": "WATAN AHMED MOHAMMED",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 26,
+            "name": "NARMIN SULAIMANY",
+            "date": "17-08-2026",
+            "certRef": "L3-026",
+            "learnerRef": "NARMIN SULAIMANY",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 27,
+            "name": "HUDA BASAAM AMEEN",
+            "date": "17-08-2026",
+            "certRef": "L3-027",
+            "learnerRef": "HUDA BASAAM AMEEN",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 28,
+            "name": "SARA ALI SALIH",
+            "date": "17-08-2026",
+            "certRef": "L3-028",
+            "learnerRef": "SARA ALI SALIH",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 29,
+            "name": "KAIWAN NAAMAN SALIM",
+            "date": "17-08-2026",
+            "certRef": "L3-029",
+            "learnerRef": "KAIWAN NAAMAN SALIM",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 30,
+            "name": "QASEEM AHMADI",
+            "date": "17-08-2026",
+            "certRef": "L3-030",
+            "learnerRef": "QASEEM AHMADI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 31,
+            "name": "BANAZ MAHMOOD QADIR",
+            "date": "17-08-2026",
+            "certRef": "L3-031",
+            "learnerRef": "BANAZ MAHMOOD QADIR",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 32,
+            "name": "ESSAM ABDULAZIZ FAQUE RASWUL BLBAS",
+            "date": "17-08-2026",
+            "certRef": "L3-032",
+            "learnerRef": "ESSAM ABDULAZIZ FAQUE RASWUL BLBAS",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 33,
+            "name": "RAWAND KAWA HAMAALI",
+            "date": "17-08-2026",
+            "certRef": "L3-033",
+            "learnerRef": "RAWAND KAWA HAMAALI",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 34,
+            "name": "ZAMAN OMED HAMA",
+            "date": "17-08-2026",
+            "certRef": "L3-034",
+            "learnerRef": "ZAMAN OMED HAMA",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 35,
+            "name": "NESHTEMAN RASUL EBRAHEEM",
+            "date": "17-08-2026",
+            "certRef": "L3-035",
+            "learnerRef": "NESHTEMAN RASUL EBRAHEEM",
+            "centre": "MKNCC GLOBAL SCT LTD",
+            "qualification": "GA Level 3 Diploma in Business Management"
+      },
+      {
+            "n": 0,
+            "name": "MD SULTAN AL NAHIAN",
+            "date": "23-12-2026",
+            "certRef": "TEST-001",
+            "learnerRef": "MD SULTAN AL NAHIAN",
+            "centre": "TEST",
+            "qualification": "Test Certificate"
+      }
+];
+var burger=document.getElementById("burger"),menu=document.getElementById("menu");
+burger.addEventListener("click",function(){var open=menu.classList.toggle("open");burger.classList.toggle("open",open);burger.setAttribute("aria-expanded",open);burger.setAttribute("aria-label",open?"Close menu":"Menu");});
+function norm(s){return (s||"").trim().toUpperCase().replace(/\s+/g," ")}
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
+ var cert=norm(document.getElementById("cert").value), learner=norm(document.getElementById("learner").value), date=(document.getElementById("date")||{}).value?document.getElementById("date").value.trim():"";
+ var rec=RECORDS.find(function(x){return cert ? (x.certRef===cert && norm(x.learnerRef)===learner) : (norm(x.name)===learner && x.date===date)});
+ var r=document.getElementById("r");
+ if(rec){r.className="result ok";r.innerHTML="<h3>✓ Certificate Verified</h3>"+
+  "<div class=row><b>Learner Name</b>"+rec.name+"</div>"+
+  "<div class=row><b>Certificate Reference</b>"+rec.certRef+"</div>"+
+  "<div class=row><b>Date Issued</b>"+rec.date+"</div>"+
+  "<div class=row><b>Centre</b>"+rec.centre+"</div>"+
+  "<div class=row><b>Qualification</b>"+rec.qualification+"</div>";}
+ else{r.className="result bad";r.innerHTML="<h3>Certificate Not Found</h3><p>No record matches the details entered. Please check and try again.</p>";}
+});
+</script></body></html>
